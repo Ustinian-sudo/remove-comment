@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>注释清除器</title>
+	<link rel="stylesheet" href="static/css/var.css">
+	<link rel="stylesheet" href="static/css/default.css">
+	<link rel="stylesheet" href="static/css/app.css">
+</head>
+<body>
+	<header class="app-header">
+		<div class="brand">
+			<div class="brand-mark" aria-hidden="true">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<polyline points="8 6 3 12 8 18"></polyline>
+					<polyline points="16 6 21 12 16 18"></polyline>
+				</svg>
+			</div>
+			<div class="brand-text">
+				<h1>注释清除器</h1>
+				<p>Remove comments · 本地离线处理，代码不出本机</p>
+			</div>
+		</div>
+
+		<div class="ext-badges" aria-label="支持的文件类型">
+			<span><i class="dot dot-js"></i>js</span>
+			<span><i class="dot dot-css"></i>.css</span>
+			<span><i class="dot dot-php"></i>.php</span>
+			<span><i class="dot dot-html"></i>.html</span>
+			<span><i class="dot dot-ini"></i>.ini</span>
+			<span><i class="dot dot-sql"></i>.sql</span>
+		</div>
+	</header>
+
+	<main class="workspace">
+		<section class="card files-card">
+			<div class="card-head">
+				<div class="title-wrap">
+					<h2>文件列表</h2>
+					<span id="file-count" class="count-badge">0</span>
+				</div>
+				<div class="head-actions">
+					<button type="button" id="btn-add-files" class="btn ghost">添加文件</button>
+					<button type="button" id="btn-add-folder" class="btn ghost">添加文件夹</button>
+					<button type="button" id="btn-clear" class="btn ghost subtle">清空</button>
+				</div>
+			</div>
+
+			<div id="dropzone" class="dropzone" role="button" tabindex="0">
+				<div class="drop-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M12 16V4"></path>
+						<path d="m7 9 5-5 5 5"></path>
+						<path d="M5 20h14"></path>
+					</svg>
+				</div>
+				<p class="drop-title">拖拽文件或文件夹到这里</p>
+				<p class="drop-desc">也可以点击此处选择文件，自动过滤不支持的类型</p>
+			</div>
+
+			<div id="file-list" class="file-list"></div>
+
+			<div class="card-foot">
+				<span id="foot-status" class="foot-status">尚未添加文件</span>
+				<span id="foot-hint" class="foot-hint">支持拖拽文件或文件夹</span>
+			</div>
+			<div id="progress-track" class="progress-track" hidden>
+				<div id="progress-bar" class="progress-bar"></div>
+			</div>
+		</section>
+
+		<aside class="card settings-card">
+			<h2>处理设置</h2>
+
+			<div class="field">
+				<span class="field-label">输出方式</span>
+				<div class="output-note">
+					<span class="output-note-main">输出到同级目录 · 原名 + <code>-decomment</code>，原目录保持不变</span>
+					<span id="output-target" class="output-note-path">选择文件后自动生成</span>
+				</div>
+			</div>
+
+			<label class="check-line">
+				<input type="checkbox" id="opt-merge-blank">
+				<span>整理空行（合并连续空行）</span>
+			</label>
+
+			<div class="rules">
+				<span class="rules-title">处理规则</span>
+				<dl class="rule-list">
+					<div class="rule-row">
+						<dt>JS</dt>
+						<dd>基于 <code>acorn</code> 解析并移除 <code>//</code> 与 <code>/* */</code>，保护字符串、模板与正则</dd>
+					</div>
+					<div class="rule-row">
+						<dt>CSS</dt>
+						<dd>基于 <code>postcss</code> 解析并移除 <code>/* */</code>，保护字符串与 <code>url</code> 内容</dd>
+					</div>
+					<div class="rule-row">
+						<dt>HTML</dt>
+						<dd>基于 <code>htmlparser2</code> 移除 <code>&lt;!-- --&gt;</code>，并清理内联 <code>script/style</code> 注释</dd>
+					</div>
+					<div class="rule-row">
+						<dt>PHP</dt>
+						<dd>移除 <code>&lt;?php ?&gt;</code> 内部注释，同时清理内联 HTML 与 <code>script/style</code> 注释，保护字符串</dd>
+					</div>
+					<div class="rule-row">
+						<dt>INI</dt>
+						<dd>移除 <code>;</code> 与 <code>#</code> 注释，保护引号内容</dd>
+					</div>
+					<div class="rule-row">
+						<dt>SQL</dt>
+						<dd>移除 <code>--</code>、<code>#</code>、<code>/* */</code>，保留 <code>/*! */</code> 可执行注释与 <code>/*+ */</code> 优化器提示</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div class="settings-actions">
+				<button type="button" id="btn-start" class="btn primary block" disabled>开始处理</button>
+			</div>
+		</aside>
+	</main>
+
+	<input type="file" id="input-files" multiple hidden>
+	<input type="file" id="input-folder" webkitdirectory directory multiple hidden>
+
+	<script src="static/lib/jquery.min.js"></script>
+	<script src="static/js/app.js"></script>
+</body>
+</html>

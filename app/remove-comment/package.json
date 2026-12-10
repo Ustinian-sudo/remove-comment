@@ -1,0 +1,26 @@
+{
+  "name": "remove-comment",
+  "version": "1.0.0",
+  "description": "基于 AST 的代码注释清理桌面应用（NW.js）",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "nw ."
+  },
+  "window": {
+    "title": "注释清除器",
+    "width": 1024,
+    "height": 740,
+    "min_width": 900,
+    "min_height": 620,
+    "resizable": true
+  },
+  "dependencies": {
+    "acorn": "^8.11.3",
+    "htmlparser2": "^9.1.0",
+    "jquery": "^4.1.0",
+    "postcss": "^8.4.35"
+  },
+  "devDependencies": {
+    "nw": "^0.121.0"
+  }
+}

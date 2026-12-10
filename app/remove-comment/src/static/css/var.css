@@ -1,0 +1,18 @@
+:root {
+	--bg: #070d10;
+	--surface: #0d1519;
+	--surface-soft: #101a1e;
+	--surface-deep: #0a1114;
+	--border: #1d2b2e;
+	--border-strong: #28403c;
+	--text: #e6f1ee;
+	--muted: #8b9d99;
+	--muted-2: #617570;
+	--accent: #35c79a;
+	--accent-strong: #1fa87f;
+	--accent-soft: rgba(53, 199, 154, 0.12);
+	--danger: #f87171;
+	--warning: #fbbf24;
+	--radius: 12px;
+	--mono: "Cascadia Code", "JetBrains Mono", Consolas, "Courier New", monospace;
+}
